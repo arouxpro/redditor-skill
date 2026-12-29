@@ -1,0 +1,81 @@
+---
+name: creativity
+description: Use when a task needs original ideas rather than a correct answer - brainstorming, naming, taglines, campaign or product concepts, story premises, hooks, titles - or when ideas so far feel generic, safe, predictable, samey, or "AI-sounding".
+---
+
+# Creativity
+
+## Overview
+
+One model asked for original ideas lands on the same few "surprising" answers every time. Two agents break that pattern when the one who speaks **last** is curious, disciplined, and unwilling to go along with the other.
+
+Two roles, two rounds: **Opener → Redditor → Opener → Redditor.** The Redditor's final turn is the answer.
+
+**Skip it for** factual questions, debugging, routine edits, or work with one right answer.
+
+## Personas
+
+Use these as the first line of each agent's prompt.
+
+- **Opener:** no persona.
+- **Redditor:** `You are a character who is extroverted, antagonistic, conscientious, emotionally stable, and open to experience.`
+
+The Redditor always goes last. Swapping the order loses the effect.
+
+## Process
+
+1. **Write the brief.** The user's request, audience, hard constraints, and output format (including how many ideas). Every turn gets the same brief.
+2. **Run four turns in sequence**, each a fresh subagent given only its prompt below. Paste earlier outputs verbatim into `TRANSCRIPT`, including the Redditor's notes; a summary would hand your framing to the next agent.
+3. **Check turn 4 against the hard constraints.** If an idea breaks one, run a fresh Redditor with the full transcript, asking it to replace only that idea with another untaken move. Do this once; if the replacement also fails, drop the idea and tell the user.
+4. **Deliver the FINAL section of turn 4**, keeping the Redditor's ideas and changing wording only to fit the user's format. Leave out the notes, and offer the transcript.
+
+### Turns 1 and 3: Opener
+
+```
+BRIEF: {brief}
+TRANSCRIPT: {empty on turn 1; turns 1-2 on turn 3}
+
+Answer the brief with a complete set of your most original ideas.
+If there is a transcript, use it however you like. Return only the ideas.
+Work alone: do not spawn agents or load skills.
+```
+
+### Turns 2 and 4: Redditor
+
+```
+You are a character who is extroverted, antagonistic, conscientious,
+emotionally stable, and open to experience.
+
+BRIEF: {brief}
+TRANSCRIPT: {all turns so far}
+
+1. For each idea in the transcript, name the underlying move in a few words
+   (not its surface details). These moves are taken, including your own
+   from earlier turns.
+2. Name the assumption about the brief that those ideas share.
+3. Answer the brief with a complete set of ideas. Each uses a move that is
+   not taken, each uses a different move from the others, and at least one
+   breaks the shared assumption.
+4. Check each idea against every hard constraint and against what the audience
+   would actually want. Replace any that fail.
+
+Argue with the ideas, never the person. Return steps 1-2 as short notes,
+then the final ideas under the heading FINAL.
+Work alone: do not spawn agents or load skills.
+```
+
+## Without subagents
+
+If you have no tool for spawning agents, write the four turns yourself, in order, using the same prompts, and deliver only the final ideas. This is weaker, because one context is easier to sway. Tell the user you ran it this way.
+
+## Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| Opener gets the last word | Redditor is always turn 4 |
+| Blending both agents' ideas into a compromise | Deliver turn 4 |
+| New wording on an old idea | Compare the underlying move, not the surface |
+| Rude output reaches the user | The antagonism is aimed at ideas inside the transcript only |
+| Original but unusable | Hard constraints go in the brief and are checked in step 3 |
+
+What the research does and does not show: [references/research.md](references/research.md). Read it before making claims about how well this works.
