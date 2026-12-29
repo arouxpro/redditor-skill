@@ -1,9 +1,9 @@
 ---
-name: creativity
-description: Use when a task needs original ideas rather than a correct answer - brainstorming, naming, taglines, campaign or product concepts, story premises, hooks, titles - or when ideas so far feel generic, safe, predictable, samey, or "AI-sounding".
+name: redditor
+description: Use when the user asks for the redditor, or a task needs original ideas rather than a correct answer - brainstorming, naming, taglines, campaign or product concepts, story premises, hooks, titles - or when ideas so far feel generic, safe, predictable, samey, or "AI-sounding".
 ---
 
-# Creativity
+# Redditor
 
 ## Overview
 
