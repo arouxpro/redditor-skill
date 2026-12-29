@@ -26,8 +26,10 @@ The Redditor always goes last. Swapping the order loses the effect.
 
 1. **Write the brief.** The user's request, audience, hard constraints, and output format (including how many ideas). Every turn gets the same brief.
 2. **Run four turns in sequence**, each a fresh subagent given only its prompt below. Paste earlier outputs verbatim into `TRANSCRIPT`, including the Redditor's notes; a summary would hand your framing to the next agent.
-3. **Check turn 4 against the hard constraints.** If an idea breaks one, run a fresh Redditor with the full transcript, asking it to replace only that idea with another untaken move. Do this once; if the replacement also fails, drop the idea and tell the user.
-4. **Deliver the FINAL section of turn 4**, keeping the Redditor's ideas and changing wording only to fit the user's format. Leave out the notes, and offer the transcript.
+3. **Repair the FINAL section of turn 4** with one more fresh subagent, using the Repair prompt below. Inventing and checking stay separate: a strict check inside the Redditor's prompt makes the ideas timid.
+4. **Deliver the repaired set** in the user's format, without the notes. Keep the ideas as they are, including any `(Risk: ...)` tags, and offer the transcript.
+
+**Quick mode:** when the user asks for quick or cheap, run turns 1 and 2 only, then deliver turn 2's FINAL section. Expect safer ideas that repeat more between runs.
 
 ### Turns 1 and 3: Opener
 
@@ -64,18 +66,38 @@ then the final ideas under the heading FINAL.
 Work alone: do not spawn agents or load skills.
 ```
 
+### Repair
+
+```
+BRIEF: {brief}
+IDEAS: {FINAL section of turn 4}
+
+These ideas were chosen for originality. Make them usable without making
+them ordinary. For each idea check: does it obey every constraint read
+literally; can the people named actually carry it out; does it achieve the
+brief's goal rather than just get noticed?
+- Passes: copy it word for word.
+- Fails: change the least you can (fewer people, fewer items, a smaller
+  first version) and keep its central idea.
+- Cannot be saved without losing its central idea: leave it as it is and
+  add "(Risk: ...)" in a few words.
+
+Return one short line per check, then all the ideas under the heading FINAL.
+Work alone: do not spawn agents or load skills.
+```
+
 ## Without subagents
 
-If you have no tool for spawning agents, write the four turns yourself, in order, using the same prompts, and deliver only the final ideas. This is weaker, because one context is easier to sway. Tell the user you ran it this way.
+If you have no tool for spawning agents, write the four turns and the repair yourself, in order, using the same prompts, and deliver only the final ideas. This is weaker, because one context is easier to sway. Tell the user you ran it this way.
 
 ## Common mistakes
 
 | Mistake | Fix |
 |---|---|
 | Opener gets the last word | Redditor is always turn 4 |
-| Blending both agents' ideas into a compromise | Deliver turn 4 |
+| Blending both agents' ideas into a compromise | Repair and deliver turn 4 |
 | New wording on an old idea | Compare the underlying move, not the surface |
 | Rude output reaches the user | The antagonism is aimed at ideas inside the transcript only |
-| Original but unusable | Hard constraints go in the brief and are checked in step 3 |
+| Original but unusable | Hard constraints go in the brief, and the repair step enforces them |
 
 What the research does and does not show: [references/research.md](references/research.md). Read it before making claims about how well this works.
