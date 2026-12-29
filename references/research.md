@@ -41,6 +41,10 @@ Makino and Sakai (Toyota Central R&D Labs), *Optimizing LLM Personas for the Two
 
 - [arXiv:2510.01171](https://arxiv.org/abs/2510.01171): asking for several answers with probabilities reported 1.6-2.1x more diversity in creative writing. A single-call alternative.
 - [arXiv:2602.20408](https://arxiv.org/abs/2602.20408): step-by-step prompting reduced fixation, and combining it with ordinary-person personas gave the most diverse ideas.
+- [arXiv:2605.17885](https://arxiv.org/abs/2605.17885): GPT-4.1 teams beat single agents on creativity (d = 0.52); structures that raised novelty lowered usefulness.
+- [arXiv:2609.00683](https://arxiv.org/abs/2609.00683): ordinary debate raised quality but reduced variety; giving agents different ways of thinking restored it.
+- [arXiv:2609.04217](https://arxiv.org/abs/2609.04217) and [arXiv:2611.17610](https://arxiv.org/abs/2611.17610): at equal cost, multi-agent setups often show no consistent advantage, mostly on reasoning tasks.
+- [arXiv:2603.19087](https://arxiv.org/abs/2603.19087): borrowing from another field helped only the strongest models, and only when the field was very distant.
 - [arXiv:2608.23705](https://arxiv.org/abs/2608.23705) and [arXiv:2508.05470](https://arxiv.org/abs/2508.05470): AI judges are unreliable for creativity. This limits the tests below.
 
 ## Our tests
@@ -69,9 +73,28 @@ Round 1 also compared it with a single prompt that writes out 20 ideas, drops th
 | Four turns vs. two (no repair) | 16/18 original, 3/18 workable, 6/18 overall | Two turns offered as quick mode |
 | With the persona vs. without | 11/18 original, 8/18 overall | No clear difference |
 
+**One open-ended prompt, equal cost**
+
+A later round used one prompt ("make a Roblox stud inspired mythical animal"), six creatures per method, 24 AI judgments per comparison.
+
+| `/redditor` vs. | More original | More fun | Better overall |
+|---|---|---|---|
+| Plain prompt | 13/24 | 24/24 | 19/24 |
+| One agent, five calls (four tries, pick best) | 5/24 | 24/24 | 18/24 |
+| One call that lists and avoids obvious moves | 6/24 | 24/24 | 19/24 |
+| Redditor borrowing from an unrelated field | 16/24 | 14/24 | 15/24 |
+| Thinking styles instead of the persona | 18/24 | 13/24 | 11/24 |
+
+Distinct concepts among six creatures (AI count, two passes): borrowing from a field 6 and 6; one structured call 5 and 5; five-call agent 3 and 4; plain, `/redditor`, and thinking styles 3 and 3.
+
+- The two-agent process beat an equal-cost single agent overall and on fun, but lost on judged originality.
+- Judges saw one pair at a time, so they could not see repetition. Most plain and five-call results were the same grey beast living under the baseplate.
+- `/redditor` repeated itself too: three of its six creatures were music boxes.
+- Borrowing from an unrelated field gave the most variety but was judged less original and slightly worse overall. The process was left unchanged after this single prompt.
+
 **What this means**
 
-- The gain is in originality and variety, not practicality.
+- On the nine briefs the gain was in originality and variety, not practicality. The single-prompt round did not repeat that gain; there it was in fun and overall preference.
 - The persona made no clear difference here. The steps (list the taken moves, find the shared assumption, use new moves) probably do most of the work. It stays because the paper supports it and it did no visible harm.
 - Results vary by brief. Short names gained originality but lost on workability.
 

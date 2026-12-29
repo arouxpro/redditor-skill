@@ -32,6 +32,6 @@ Hard constraints help. A full run makes five agent calls and takes about two min
 
 ## Does it work?
 
-In small blind tests, AI judges picked its ideas as more original than a plain prompt's in most comparisons, and it repeated itself less between runs. Its ideas were not reliably more practical. No humans judged it, so treat this as encouraging, not proven. [Full results and limits](references/research.md#our-tests).
+In small blind tests, AI judges picked its ideas as more original than a plain prompt's in most comparisons, and it repeated itself less between runs. Its ideas were not reliably more practical. In a later test on one prompt, it beat a single agent given the same number of calls overall, but not on originality. No humans judged it, so treat this as encouraging, not proven. [Full results and limits](references/research.md#our-tests).
 
 The persona and turn order come from [Makino and Sakai, 2026](https://arxiv.org/abs/2612.11008), who tested them on a word-association task. See the [research notes](references/research.md) for the evidence and its limits.
