@@ -7,10 +7,10 @@ Use it for brainstorming, names, taglines, campaigns, story premises, or any tim
 ## Install
 
 ```bash
-npx skills add arouxpro/redditor-skill -g
+git clone https://github.com/arouxpro/redditor-skill ~/.claude/skills/redditor
 ```
 
-Needs Node.js. Leave off `-g` to install for the current project only. Start a new session afterwards if `/redditor` doesn't show up.
+Start a new session if `/redditor` doesn't show up. To update, run `git -C ~/.claude/skills/redditor pull`.
 
 ## Use
 
@@ -29,4 +29,4 @@ Hard constraints help. Each run makes four agent calls, so it is slower and cost
 3. **Opener** responds.
 4. **Redditor** gets the final word, and that is what you receive.
 
-The persona and turn order come from [Makino and Sakai, 2026](https://arxiv.org/abs/2612.11008), who tested them on a word-association task. See the [research notes](skills/redditor/references/research.md) for the evidence and its limits.
+The persona and turn order come from [Makino and Sakai, 2026](https://arxiv.org/abs/2612.11008), who tested them on a word-association task. See the [research notes](references/research.md) for the evidence and its limits.
