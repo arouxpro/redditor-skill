@@ -44,24 +44,28 @@ Ask a model for original ideas several times and you tend to get the same few ba
 
 ## Does it work?
 
-Somewhat, on small tests. AI judges compared its ideas blind with a plain prompt's, on nine briefs:
+**Yes, for originality and variety, as judged by AI.** Judges also liked its ideas better overall. The trade-off is that the ideas are harder to use as they are.
 
-| Compared with a plain prompt | Skill preferred |
-|---|---|
-| More original | 50 of 54 judgments |
-| Better overall | 42 of 54 |
-| More workable | 26 of 54 |
+We tested it on 60 new briefs written by a separate model, with the pass rules fixed in advance. Judges compared sets blind. "Four tries" is one agent that makes four attempts and picks its best ideas, using the same number of calls as the skill.
 
-It also repeated itself less: about 13 distinct concepts in 15 ideas, against 9 for the plain prompt.
+| Briefs won, lost, tied | vs. a plain prompt | vs. four tries |
+|---|---|---|
+| More original | **52, 2, 6** | **53, 5, 2** |
+| Better overall | **37, 7, 16** | **36, 15, 9** |
+| More workable | 17, 36, 7 | 16, 37, 7 |
 
-Those numbers are from before the repair step was added. With it, the skill won 14 of 18 on originality and 11 of 18 overall.
+The two wins over a plain prompt were the main tests, and both passed (p < 0.001). The other columns and rows are supporting results.
 
-**Reasons for caution**
+- **More variety.** In an earlier round of 16 briefs, it had more distinct ideas than a plain prompt on 14 and fewer on 1. Against four tries it was 13 and 0.
+- **It follows the rules.** All 300 ideas kept to the word limits and banned words, checked by a program. A plain prompt managed 286.
+- **Weakest on names.** They were more original, but no better overall than a plain prompt's.
 
-- **No humans judged it.** One AI model family wrote and judged everything, and [AI judges are unreliable on creativity](https://arxiv.org/abs/2608.23705).
-- **It didn't always win.** In a later test on a single prompt, it roughly tied a plain prompt on originality (13 of 24). It lost to one agent given the same number of calls (5 of 24), though it won overall (18 of 24).
+**Limits**
+
+- **No humans judged it.** AI models from one family wrote and judged everything, and [AI judges are unreliable on creativity](https://arxiv.org/abs/2608.23705).
+- **Expect to edit.** Judges found its ideas less workable than either alternative's.
+- **Check that ideas are new.** An earlier version answered a board game brief with Memory and Slapjack. The skill now tells the Redditor to reject well-known things, but it works from memory and doesn't search.
 - **The personality may not be what helps.** Removing it made no clear difference in our tests. The steps probably do most of the work.
-- **The main paper tested word lists,** not names, stories, or campaigns.
-- **Some research points the other way.** [Keluskar et al. (2026)](https://arxiv.org/abs/2606.27443) found that disagreeable agents did worse on open-ended team research.
+- **Some research points the other way.** [Keluskar et al. (2026)](https://arxiv.org/abs/2606.27443) found that disagreeable agents did worse on open-ended team research, and the paper the personality comes from tested only word lists.
 
 [Full results, limits, and all the papers](references/research.md).

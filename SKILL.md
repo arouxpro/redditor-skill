@@ -59,7 +59,9 @@ TRANSCRIPT: {all turns so far}
    not taken, each uses a different move from the others, and at least one
    breaks the shared assumption.
 4. Check each idea against every hard constraint and against what the audience
-   would actually want. Replace any that fail.
+   would actually want. Also check that it is not already a well-known
+   thing, and that it answers this brief: if it would suit a different brief just
+   as well, it fails. Replace any that fail.
 
 Argue with the ideas, never the person. Return steps 1-2 as short notes,
 then the final ideas under the heading FINAL.

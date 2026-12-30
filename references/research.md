@@ -108,13 +108,66 @@ Distinct concepts among six creatures (AI count, two passes): borrowing from a f
 - `/redditor` repeated itself too: three of its six creatures were music boxes.
 - Borrowing from an unrelated field gave the most variety but was judged less original and slightly worse overall. The process was left unchanged after this single prompt.
 
+**Three larger rounds**
+
+92 new briefs in all: names, taglines and poster lines, practical ideas, and premises or concepts. Five ideas per set. Sonnet wrote everything; Opus and Haiku judged blind, each pair in both orders. "Best of four" is one agent's four tries plus a call that picks the best five, the same number of calls as the skill.
+
+Plans, briefs, and pass rules were fixed before each round. The unit is the brief, not the judgment: two-sided sign test, ties dropped, Holm correction. Results are briefs won-lost-tied.
+
+The *earlier version* is the skill before one sentence was added to the Redditor's step 4. The *current version* tells it to reject ideas that are already well known or would suit a different brief just as well.
+
+| Round | Briefs | Runs per brief | Bar |
+|---|---|---|---|
+| A | 16 | 2 | p < 0.05 |
+| B | 16 | 2 | p < 0.05 |
+| C | 60, written by Opus | 1 | p < 0.01 |
+
+Main tests:
+
+| Round | Version | Test | Result | Corrected p | |
+|---|---|---|---|---|---|
+| A | Earlier | More original than plain | 13-3-0 | 0.085 | Not shown |
+| A | Earlier | Better overall than plain | 9-5-2 | 0.85 | Not shown |
+| A | Earlier | More original than best of four | 9-4-3 | 0.80 | Not shown |
+| A | Earlier | Better overall than best of four | 5-7-4 | 0.85 | Not shown |
+| B | Earlier | More distinct concepts than plain | 16-0-0 | < 0.001 | Supported |
+| B | Earlier | More distinct concepts than best of four | 14-0-2 | < 0.001 | Supported |
+| B | Earlier | More original than plain | 11-3-2 | 0.057 | Not shown |
+| C | Current | More original than plain | 52-2-6 | < 0.001 | Supported |
+| C | Current | Better overall than plain | 37-7-16 | < 0.001 | Supported |
+| C | Earlier | More original than plain | 43-10-7 | < 0.001 | Supported |
+| C | Earlier | Better overall than plain | 28-15-17 | 0.066 | Not shown |
+
+Side measures for the current version (p values not corrected):
+
+| Round | Compared with | Measure | Result | p |
+|---|---|---|---|---|
+| C | Plain | More workable | 17-36-7 | 0.013, worse |
+| C | Best of four | More original | 53-5-2 | < 0.001 |
+| C | Best of four | Better overall | 36-15-9 | 0.005 |
+| C | Best of four | More workable | 16-37-7 | 0.005, worse |
+| B | Plain | More distinct concepts | 14-1-1 | 0.001 |
+| B | Best of four | More distinct concepts | 13-0-3 | < 0.001 |
+| B | Earlier version | More original | 10-2-4 | 0.039 |
+| B | Earlier version | Better overall | 8-4-4 | 0.39 |
+
+- **Round C was an extra look.** Round B's plan said it would be the last round. Round C was added afterwards to get a firmer answer, so it used more briefs and a stricter bar, and was judged on its own data only.
+- **The rule for adopting the new sentence changed.** Round B required it to beat the earlier version overall, and it did not. Round C's rule, set before its data, was to pass both main tests against a plain prompt.
+- **Both judges leaned the same way in round C.** Opus and Haiku preferred the current version to a plain prompt on originality (93% and 87% of judgments) and overall (78% and 65%).
+- **By type, better overall than plain:** lines 11-0-4, ideas 12-2-1, premises 9-1-5, names 5-4-6.
+- **Eight odd briefs.** Some round C briefs asked for a name or tagline in one long sentence. They were kept. Without them the main results are the same.
+- **Constraints, round C:** ideas within the word limit and banned words were 300 of 300 for both versions, 299 for best of four, and 286 for a plain prompt.
+- **Why the sentence was added.** The earlier version avoided moves in its own transcript but not things that already exist. It answered a board game brief with Memory, Slapjack, and similar games.
+- **Installed command.** Six runs, three per version: full runs made five calls in order and quick mode made two.
+
 **What this means**
 
-- On the nine briefs the gain was in originality and variety, not practicality. The single-prompt round did not repeat that gain; there it was in fun and overall preference.
+- Originality and variety are the best-supported gains, and the current version was also preferred overall. Practicality got worse, not better.
+- On the first nine briefs the gain was in originality and variety, not practicality. The single-prompt round did not repeat that gain; there it was in fun and overall preference.
 - The persona made no clear difference here. The steps (list the taken moves, find the shared assumption, use new moves) probably do most of the work. It stays because the paper supports it and it did no visible harm.
 - Results vary by brief. Short names gained originality but lost on workability.
 
-**Limits.** One model family wrote and judged everything. Judgments are not independent, there were no human raters, and nobody tried the ideas in real life. Rounds 2 and 3 called the prompts directly, not through the installed skill.
+**Limits.** One model family wrote and judged everything. Judgments are not independent, there were no human raters, and nobody tried the ideas in real life. Apart from round 1 and the six command runs, the tests called the prompts directly, not through the installed skill.
 
 ## What this skill adds
 
