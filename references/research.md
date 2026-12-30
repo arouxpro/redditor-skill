@@ -1,16 +1,21 @@
 # Research notes
 
-Compiled from the first page of the main paper plus search-indexed excerpts. The full PDFs were not read, so check figures against the source before citing them.
+Compiled from abstracts and search-indexed excerpts. The full papers were not read, so check figures against the source before citing them. In December 2026 every paper below was looked up again to confirm that it exists and that its main claim is described correctly. Figures that could not be confirmed that way are marked.
 
 ## Main source
 
-Makino and Sakai (Toyota Central R&D Labs), *Optimizing LLM Personas for the Two-Agent Divergent Association Task*, [arXiv:2612.11008](https://arxiv.org/abs/2612.11008), December 2026.
+Hiroya Makino and Hiroyuki Sakai (Toyota Central R&D Labs), *Optimizing LLM Personas for the Two-Agent Divergent Association Task*, [arXiv:2612.11008](https://arxiv.org/abs/2612.11008), December 2026. Accepted to IEEE ICA 2026.
 
 **Setup.** Two agents alternate for two rounds (a1, a2, a1, a2), each naming ten words that are as unrelated as possible. Only a2's final list is scored, by average semantic distance. All 1,024 pairs of high/low Big Five personas were raced on Gemma 4 26B A4B.
 
 **Findings**
 
 - 18 pairs survived. In 17, the second agent was extroverted, antagonistic, conscientious, emotionally stable, and open to experience.
+- Openness had the largest main effect, followed by low agreeableness and conscientiousness.
+- The surviving pairs also beat rejected pairs on two of five other models, the two most sensitive to persona.
+
+**Figures not reconfirmed.** These come from an earlier reading of the paper's first page and excerpts.
+
 - Top pairs averaged about 82.6 to 83.5.
 - Estimated main effects for the second agent's traits, in points:
 
@@ -23,7 +28,7 @@ Makino and Sakai (Toyota Central R&D Labs), *Optimizing LLM Personas for the Two
 | Neuroticism | -0.07 |
 
 - Position matters: one persona scored 75.33 as first agent with no history and 82.60 as second agent on its final turn.
-- The surviving pairs also beat rejected pairs on Qwen3.6-35B-A3B (AUC 0.866) and Claude Opus 5 (AUC 0.760). Three other models showed no significant difference.
+- AUC for surviving vs. rejected pairs on those two models: 0.866 and 0.760. The other three models showed no significant difference.
 
 ## Claims to avoid
 
@@ -34,18 +39,29 @@ Makino and Sakai (Toyota Central R&D Labs), *Optimizing LLM Personas for the Two
 
 ## Related work
 
-- [arXiv:2601.20546](https://arxiv.org/abs/2601.20546): the word task rewards novelty without appropriateness, and random words can outscore strong models. This is why the skill has a repair step.
-- [arXiv:2606.27443](https://arxiv.org/abs/2606.27443): low agreeableness helps when limited to one bounded critic role, not as a team-wide trait. It favors the critic in a *lead* position, which differs from the last-speaker result above.
-- [arXiv:2604.18005](https://arxiv.org/abs/2604.18005): adding agents does not guarantee more diverse ideas; interaction structure can shrink diversity.
-- [PersonaLLM, arXiv:2305.02547](https://arxiv.org/abs/2305.02547): source of the "You are a character who is ..." persona format.
+**The task and the persona format**
 
-- [arXiv:2510.01171](https://arxiv.org/abs/2510.01171): asking for several answers with probabilities reported 1.6-2.1x more diversity in creative writing. A single-call alternative.
-- [arXiv:2602.20408](https://arxiv.org/abs/2602.20408): step-by-step prompting reduced fixation, and combining it with ordinary-person personas gave the most diverse ideas.
-- [arXiv:2605.17885](https://arxiv.org/abs/2605.17885): GPT-4.1 teams beat single agents on creativity (d = 0.52); structures that raised novelty lowered usefulness.
-- [arXiv:2609.00683](https://arxiv.org/abs/2609.00683): ordinary debate raised quality but reduced variety; giving agents different ways of thinking restored it.
-- [arXiv:2609.04217](https://arxiv.org/abs/2609.04217) and [arXiv:2611.17610](https://arxiv.org/abs/2611.17610): at equal cost, multi-agent setups often show no consistent advantage, mostly on reasoning tasks.
-- [arXiv:2603.19087](https://arxiv.org/abs/2603.19087): borrowing from another field helped only the strongest models, and only when the field was very distant.
-- [arXiv:2608.23705](https://arxiv.org/abs/2608.23705) and [arXiv:2508.05470](https://arxiv.org/abs/2508.05470): AI judges are unreliable for creativity. This limits the tests below.
+- Olson et al. (2021), *Naming unrelated words predicts creativity*, [PNAS](https://doi.org/10.1073/pnas.2022340118): the human study that introduced the Divergent Association Task. Scores correlated with established creativity tests. The authors say it measures only a sliver of creativity.
+- Nakajima, Zuiderveld and Pezzelle (2026), *Beyond Divergent Creativity*, [arXiv:2601.20546](https://arxiv.org/abs/2601.20546): the task rewards novelty and ignores appropriateness. Leading models scored below two baselines with no creative ability. This is why the skill has a repair step.
+- Jiang et al. (2023), *PersonaLLM*, [arXiv:2305.02547](https://arxiv.org/abs/2305.02547): source of the "You are a character who is ..." persona format.
+
+**Why models repeat themselves**
+
+- Deng, Brucks and Toubia (2026), *Examining and Addressing Barriers to Diversity in LLM-Generated Ideas*, [arXiv:2602.20408](https://arxiv.org/abs/2602.20408): step-by-step prompting reduced fixation, and combining it with ordinary-person personas gave the most diverse ideas.
+- Zhang et al. (2025), *Verbalized Sampling*, [arXiv:2510.01171](https://arxiv.org/abs/2510.01171): asking for several answers with their probabilities gave 1.6-2.1x more diversity in creative writing. A single-call alternative to this skill.
+- Liu et al. (2026), *Assessing the Effect of Cross-Domain Mapping on Creativity in Humans and Large Language Models*, [arXiv:2603.19087](https://arxiv.org/abs/2603.19087): borrowing from another field had no significant effect on models overall. The most capable ones benefited when the field was distant enough.
+
+**When several agents help**
+
+- Hu et al. (2026), *Multi-agent AI systems outperform human teams in creativity*, [arXiv:2605.17885](https://arxiv.org/abs/2605.17885): the best GPT-4.1 team beat a single agent on creativity (d = 0.52). Structures that raised novelty tended to lower usefulness.
+- Chen et al. (2026), *Diversity Collapse in Multi-Agent LLM Systems*, [arXiv:2604.18005](https://arxiv.org/abs/2604.18005): the way agents interact can shrink the diversity of ideas. The authors recommend preserving independence and disagreement.
+- Nguyen et al. (2026), *Creative Generation via Multi-Agent Debate: Does Debate Suppress Diversity?*, [arXiv:2609.00683](https://arxiv.org/abs/2609.00683): ordinary debate made separate runs less varied. Giving agents different ways of thinking increased variety and kept the quality.
+
+**Evidence against this approach**
+
+- Keluskar, Bhattacharjee and Liu (2026), *When Does Personality Composition Matter for Multi-Agent LLM Teams?*, [arXiv:2606.27443](https://arxiv.org/abs/2606.27443): low agreeableness substantially hurt open-ended research collaboration and bargaining, and had little effect on coding. Most of their teams shared one personality. This skill uses a single disagreeable agent for two turns, which is a different setup but not proof against the problem.
+- [arXiv:2609.04217](https://arxiv.org/abs/2609.04217), *At Equal Inference Cost, Multi-Agent Structure Does Not Beat a Single Frozen Agent*, and [arXiv:2611.17610](https://arxiv.org/abs/2611.17610), *More Agents, More Samples, or More Thinking?*: at equal cost, multi-agent setups showed no consistent advantage. The second pools 516 configurations from nine studies and measures accuracy, not creativity.
+- [arXiv:2608.23705](https://arxiv.org/abs/2608.23705), *The Limits of Automatic Evaluation of Creativity in Large Language Models*, and [arXiv:2508.05470](https://arxiv.org/abs/2508.05470), *Rethinking Creativity Evaluation*: AI judges are unreliable for creativity. The first found they favor AI-written stories. This limits the tests below.
 
 ## Our tests
 
