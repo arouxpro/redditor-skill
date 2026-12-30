@@ -160,6 +160,23 @@ Side measures for the current version (p values not corrected):
 - **Why the sentence was added.** The earlier version avoided moves in its own transcript but not things that already exist. It answered a board game brief with Memory, Slapjack, and similar games.
 - **Installed command.** Six runs, three per version: full runs made five calls in order and quick mode made two.
 
+**Nitpicking Redditor**
+
+Every result above is from before the Redditor called out every little detail. Two drafts that nitpicked and invented in one call were tried first on four briefs (turns 1 and 2 only, two blind Opus judgments per pair). Judges preferred the earlier version's originality in 6 of 8 and 8 of 8 judgments, so the nitpicking moved to its own agent and the tested idea prompts were left word for word.
+
+That version then ran the full process, repair included, on 32 new briefs written by Opus. Sonnet wrote; Opus and Haiku judged blind, each pair in both orders. The pass rules were fixed before the run. Results are briefs won-lost-tied against the version without callouts:
+
+| Measure | Result | p |
+|---|---|---|
+| More original | 17-9-6 | 0.17 |
+| More workable | 10-15-7 | 0.42 |
+| Better overall | 13-14-5 | 1.00 |
+
+- **No clear difference.** It met the rule for adoption, which was not to lose clearly on originality or overall. That does not prove the two versions are equal.
+- **By type, better overall:** ideas 6-1-1, premises 5-2-1, names 2-4-2, lines 0-7-1. Looked at after the fact, with eight briefs each, so treat the weakness on taglines as a warning and not a finding.
+- **Installed command.** One full run made all six calls, plus one needless helper that only waited, and one quick run made two.
+- **Callout accuracy.** Opus fact-checked the callouts on the same 32 sets of ideas: 34 of 686 complaints (5%) were wrong, against 69 of 866 (8%) for the one-call draft. By brief the share of wrong complaints was lower on 19, higher on 10, and even on 3 (p = 0.14), so the improvement is likely but not certain. Typical errors were shaky grammar rulings and missing something the idea already said.
+
 **What this means**
 
 - Originality and variety are the best-supported gains, and the current version was also preferred overall. Practicality got worse, not better.

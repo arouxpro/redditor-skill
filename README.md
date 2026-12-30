@@ -1,6 +1,6 @@
 # redditor-skill
 
-A `/redditor` skill for more original ideas from coding agents. It makes two agents argue over a creative brief and gives the last word to the Redditor: curious, disciplined, and unwilling to just agree.
+A `/redditor` skill for more original ideas from coding agents. It makes two agents argue over a creative brief and gives the last word to the Redditor: the annoying prick in the comments who calls out every little detail and has to come up with something different.
 
 Use it for brainstorming, names, taglines, campaigns, story premises, or any time the ideas feel generic.
 
@@ -20,12 +20,12 @@ Ask for something creative, or call it directly:
 /redditor 10 names for a late-night ramen shop. Two words max, no puns.
 ```
 
-Hard constraints help. A full run makes five agent calls and takes about two minutes. Add "quick" for a faster two-call version with safer ideas.
+Hard constraints help. A full run makes six agent calls and takes about two minutes. Add "quick" for a faster two-call version with safer ideas.
 
 ## How it works
 
 1. **Opener** answers the brief.
-2. **Redditor** calls out the obvious moves and answers with different ones.
+2. **Redditor** is the annoying prick in the comments. It answers with different ideas while a second copy quotes the Opener's back and calls out every little detail.
 3. **Opener** responds.
 4. **Redditor** gets the final word.
 5. **Repair** fixes ideas that break your constraints or are too big to pull off, and changes nothing else.
@@ -62,6 +62,8 @@ The two wins over a plain prompt were the main tests, and both passed (p < 0.001
 
 **Limits**
 
+- **The nitpicking is newer than these numbers.** On 32 more briefs, the nitpicking version showed no clear difference from the version tested above: more original on 17 and less on 9, better overall on 13 and worse on 14. It looked stronger on practical ideas and weaker on taglines.
+- **Some callouts are wrong.** An AI fact-check marked 34 of 686 complaints (5%) as wrong.
 - **No humans judged it.** AI models from one family wrote and judged everything, and [AI judges are unreliable on creativity](https://arxiv.org/abs/2608.23705).
 - **Expect to edit.** Judges found its ideas less workable than either alternative's.
 - **Check that ideas are new.** An earlier version answered a board game brief with Memory and Slapjack. The skill now tells the Redditor to reject well-known things, but it works from memory and doesn't search.

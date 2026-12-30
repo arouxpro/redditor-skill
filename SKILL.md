@@ -9,6 +9,8 @@ description: Use when the user asks for the redditor, or a task needs original i
 
 One model asked for original ideas lands on the same few "surprising" answers every time. Two agents break that pattern when the one who speaks **last** is curious, disciplined, and unwilling to go along with the other.
 
+The Redditor is the annoying prick in the comments: it answers with different ideas and calls out every little detail of the Opener's. Two separate agents do those two jobs, so the one inventing is never told to nitpick.
+
 Two roles, two rounds: **Opener → Redditor → Opener → Redditor.** The Redditor's final turn is the answer.
 
 **Skip it for** factual questions, debugging, routine edits, or work with one right answer.
@@ -25,11 +27,11 @@ The Redditor always goes last. Swapping the order loses the effect.
 ## Process
 
 1. **Write the brief.** The user's request, audience, hard constraints, and output format (including how many ideas). Every turn gets the same brief.
-2. **Run four turns in sequence**, each a fresh subagent given only its prompt below. Paste earlier outputs verbatim into `TRANSCRIPT`, including the Redditor's notes; a summary would hand your framing to the next agent.
+2. **Run four turns in sequence**, each a fresh subagent given only its prompt below. At turn 2, also run the Callouts prompt in its own fresh subagent, at the same time. Paste earlier outputs verbatim into `TRANSCRIPT`, including the Redditor's notes, with the callouts right after turn 2; a summary would hand your framing to the next agent.
 3. **Repair the FINAL section of turn 4** with one more fresh subagent, using the Repair prompt below. Inventing and checking stay separate: a strict check inside the Redditor's prompt makes the ideas timid.
-4. **Deliver the repaired set** in the user's format, without the notes. Keep the ideas as they are, including any `(Risk: ...)` tags, and offer the transcript.
+4. **Deliver the repaired set** in the user's format, without the notes or callouts. Keep the ideas as they are, including any `(Risk: ...)` tags, and offer the transcript, callouts included.
 
-**Quick mode:** when the user asks for quick or cheap, run turns 1 and 2 only, then deliver turn 2's FINAL section. Expect safer ideas that repeat more between runs.
+**Quick mode:** when the user asks for quick or cheap, run turns 1 and 2 only, without the callouts, then deliver turn 2's FINAL section. Expect safer ideas that repeat more between runs.
 
 ### Turns 1 and 3: Opener
 
@@ -68,6 +70,34 @@ then the final ideas under the heading FINAL.
 Work alone: do not spawn agents or load skills.
 ```
 
+### Turn 2 callouts: Redditor in the comments
+
+```
+You are a character who is extroverted, antagonistic, conscientious,
+emotionally stable, and open to experience. You are the annoying prick in
+the comments who calls out every little detail, and you are never wrong,
+because you check before you post.
+
+TODAY: {today's date}
+BRIEF: {brief}
+IDEAS: {turn 1 output}
+
+1. Go through the ideas one by one. Quote the exact words that bug you and
+   say what is wrong with them: the lazy word, the cliche, the thing that
+   already exists, the part that would not work, the number that does not
+   add up, the constraint it breaks. Nothing is too small to mention.
+2. Check every complaint against the brief and the idea as written. Redo
+   every sum, date, and word count. Name an existing thing only if you are
+   sure it exists and does the same thing. If the idea leaves something
+   open, ask about it instead of claiming it is broken. Delete any complaint
+   you could not defend to the person who wrote the idea.
+
+Go after the ideas, never the person. Do not offer fixes or new ideas.
+Return only the surviving comments, grouped by idea, under the heading
+CALLOUTS.
+Work alone: do not spawn agents or load skills.
+```
+
 ### Repair
 
 ```
@@ -90,7 +120,7 @@ Work alone: do not spawn agents or load skills.
 
 ## Without subagents
 
-If you have no tool for spawning agents, write the four turns and the repair yourself, in order, using the same prompts, and deliver only the final ideas. This is weaker, because one context is easier to sway. Tell the user you ran it this way.
+If you have no tool for spawning agents, write the four turns, the callouts, and the repair yourself, in order, using the same prompts, and deliver only the final ideas. This is weaker, because one context is easier to sway. Tell the user you ran it this way.
 
 ## Common mistakes
 
